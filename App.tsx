@@ -2,36 +2,32 @@ import React, {useMemo, useState} from 'react';
 import {SafeAreaView, ScrollView, StatusBar, StyleSheet, Text, TextInput, TouchableOpacity, View} from 'react-native';
 import {ShipmentCard} from './src/components/ShipmentCard';
 import {shipments} from './src/data/shipments';
-import type {Shipment, ShipmentStatus} from './src/types/shipment';
+import {filterShipments, getShipmentCounts, type ShipmentFilter} from './src/utils/shipmentSelectors';
+import type {Shipment} from './src/types/shipment';
 
-type Filter = 'All' | ShipmentStatus;
-const filters: Filter[] = ['All', 'In Transit', 'Out for Delivery', 'Delivered', 'Delayed'];
+const filters: ShipmentFilter[] = ['All', 'In Transit', 'Out for Delivery', 'Delivered', 'Delayed'];
 
 export default function App() {
   const [query, setQuery] = useState('');
-  const [filter, setFilter] = useState<Filter>('All');
+  const [filter, setFilter] = useState<ShipmentFilter>('All');
   const [selected, setSelected] = useState<Shipment | null>(null);
 
-  const visibleShipments = useMemo(() => shipments.filter(item => {
-    const matchesFilter = filter === 'All' || item.status === filter;
-    const term = query.trim().toLowerCase();
-    const matchesQuery = !term || [item.trackingNumber, item.recipient, item.origin, item.destination].some(value => value.toLowerCase().includes(term));
-    return matchesFilter && matchesQuery;
-  }), [filter, query]);
-
-  const counts = useMemo(() => ({
-    total: shipments.length,
-    moving: shipments.filter(item => item.status === 'In Transit' || item.status === 'Out for Delivery').length,
-    delayed: shipments.filter(item => item.status === 'Delayed').length,
-    delivered: shipments.filter(item => item.status === 'Delivered').length,
-  }), []);
+  const visibleShipments = useMemo(
+    () => filterShipments(shipments, query, filter),
+    [filter, query],
+  );
+  const counts = useMemo(() => getShipmentCounts(shipments), []);
 
   if (selected) {
     return (
       <SafeAreaView style={styles.safe}>
         <StatusBar barStyle="dark-content" backgroundColor="#F5F7FB" />
         <ScrollView contentContainerStyle={styles.content}>
-          <TouchableOpacity onPress={() => setSelected(null)} style={styles.backButton}>
+          <TouchableOpacity
+            accessibilityRole="button"
+            accessibilityLabel="Back to all shipments"
+            onPress={() => setSelected(null)}
+            style={styles.backButton}>
             <Text style={styles.backText}>‹  All shipments</Text>
           </TouchableOpacity>
           <Text style={styles.eyebrow}>SHIPMENT DETAILS</Text>
@@ -91,7 +87,12 @@ export default function App() {
 
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.filters}>
           {filters.map(item => (
-            <TouchableOpacity key={item} onPress={() => setFilter(item)} style={[styles.filter, filter === item && styles.filterActive]}>
+            <TouchableOpacity
+              key={item}
+              accessibilityRole="button"
+              accessibilityState={{selected: filter === item}}
+              onPress={() => setFilter(item)}
+              style={[styles.filter, filter === item && styles.filterActive]}>
               <Text style={[styles.filterText, filter === item && styles.filterTextActive]}>{item}</Text>
             </TouchableOpacity>
           ))}
@@ -99,12 +100,12 @@ export default function App() {
 
         <View style={styles.listHeader}>
           <Text style={styles.sectionTitle}>Recent shipments</Text>
-          <Text style={styles.resultCount}>{visibleShipments.length} results</Text>
+          <Text accessibilityLiveRegion="polite" style={styles.resultCount}>{visibleShipments.length} results</Text>
         </View>
         {visibleShipments.length ? visibleShipments.map(item => (
           <ShipmentCard key={item.id} shipment={item} onPress={() => setSelected(item)} />
         )) : (
-          <View style={styles.empty}>
+          <View style={styles.empty} accessibilityLiveRegion="polite">
             <Text style={styles.emptyTitle}>No shipments found</Text>
             <Text style={styles.muted}>Try another search term or status filter.</Text>
           </View>
