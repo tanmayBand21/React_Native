@@ -1,0 +1,66 @@
+import type {Shipment} from '../types/shipment';
+
+export const shipments: Shipment[] = [
+  {
+    id: 's-1001',
+    trackingNumber: 'LX-2048-731',
+    recipient: 'Aarav Mehta',
+    origin: 'Pune, MH',
+    destination: 'Mumbai, MH',
+    status: 'In Transit',
+    expectedDelivery: '18 Dec 2026',
+    lastUpdate: 'Departed Pune sorting centre',
+    events: [
+      {id: 'e1', title: 'Order created', description: 'Shipment information received', location: 'Pune, MH', timestamp: '17 Dec · 08:30', completed: true},
+      {id: 'e2', title: 'Picked up', description: 'Parcel collected from sender', location: 'Pune, MH', timestamp: '17 Dec · 10:15', completed: true},
+      {id: 'e3', title: 'In transit', description: 'Moving to destination hub', location: 'Pune, MH', timestamp: '17 Dec · 14:40', completed: true},
+      {id: 'e4', title: 'Out for delivery', description: 'Awaiting arrival at destination hub', location: 'Mumbai, MH', timestamp: 'Expected 18 Dec', completed: false},
+    ],
+  },
+  {
+    id: 's-1002',
+    trackingNumber: 'LX-2048-732',
+    recipient: 'Diya Sharma',
+    origin: 'Nagpur, MH',
+    destination: 'Indore, MP',
+    status: 'Out for Delivery',
+    expectedDelivery: '17 Dec 2026',
+    lastUpdate: 'Assigned to delivery partner',
+    events: [
+      {id: 'e1', title: 'Order created', description: 'Shipment information received', location: 'Nagpur, MH', timestamp: '16 Dec · 09:00', completed: true},
+      {id: 'e2', title: 'In transit', description: 'Arrived at destination facility', location: 'Indore, MP', timestamp: '17 Dec · 06:20', completed: true},
+      {id: 'e3', title: 'Out for delivery', description: 'Assigned to delivery partner', location: 'Indore, MP', timestamp: '17 Dec · 09:10', completed: true},
+      {id: 'e4', title: 'Delivered', description: 'Delivery confirmation pending', location: 'Indore, MP', timestamp: 'Pending', completed: false},
+    ],
+  },
+  {
+    id: 's-1003',
+    trackingNumber: 'LX-2048-733',
+    recipient: 'Kabir Rao',
+    origin: 'Nashik, MH',
+    destination: 'Surat, GJ',
+    status: 'Delayed',
+    expectedDelivery: '19 Dec 2026',
+    lastUpdate: 'Weather-related route disruption',
+    events: [
+      {id: 'e1', title: 'Order created', description: 'Shipment information received', location: 'Nashik, MH', timestamp: '16 Dec · 11:20', completed: true},
+      {id: 'e2', title: 'Picked up', description: 'Parcel collected from sender', location: 'Nashik, MH', timestamp: '16 Dec · 15:45', completed: true},
+      {id: 'e3', title: 'Delay reported', description: 'Route disruption; revised ETA provided', location: 'Route to Surat', timestamp: '17 Dec · 12:05', completed: true},
+    ],
+  },
+  {
+    id: 's-1004',
+    trackingNumber: 'LX-2048-734',
+    recipient: 'Mira Desai',
+    origin: 'Mumbai, MH',
+    destination: 'Goa',
+    status: 'Delivered',
+    expectedDelivery: '16 Dec 2026',
+    lastUpdate: 'Delivered successfully',
+    events: [
+      {id: 'e1', title: 'Order created', description: 'Shipment information received', location: 'Mumbai, MH', timestamp: '15 Dec · 09:00', completed: true},
+      {id: 'e2', title: 'Picked up', description: 'Parcel collected from sender', location: 'Mumbai, MH', timestamp: '15 Dec · 12:00', completed: true},
+      {id: 'e3', title: 'Delivered', description: 'Received by recipient', location: 'Goa', timestamp: '16 Dec · 16:35', completed: true},
+    ],
+  },
+];
