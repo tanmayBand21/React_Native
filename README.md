@@ -62,7 +62,7 @@ Every recipient, tracking reference, route, timestamp, and event is fictional. T
 - Add component-level UI tests and screenshots
 
 ## Validation
-The selector unit tests and TypeScript checks are configured, but have not yet been executed in this editing session. Do not treat this repository as a production-ready logistics system.
+GitHub Actions runs the TypeScript check and selector unit tests; both passed on the current branch in the latest completed run. A native Android/iOS build has not yet been verified. Do not treat this repository as a production-ready logistics system.
 
 ## License
 No reuse license is granted yet. Add a license only after deciding how you want others to reuse this portfolio project.
