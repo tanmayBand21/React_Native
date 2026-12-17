@@ -5,7 +5,8 @@
   "scripts": {
     "android": "react-native run-android",
     "ios": "react-native run-ios",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test tests/*.test.js"
   },
   "dependencies": {
     "react": "19.2.0",
@@ -14,6 +15,7 @@
   "devDependencies": {
     "@react-native/typescript-config": "0.83.1",
     "@types/react": "^19.2.0",
+    "tsx": "^4.20.6",
     "typescript": "^5.9.0"
   }
 }
