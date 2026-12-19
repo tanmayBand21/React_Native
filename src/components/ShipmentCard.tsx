@@ -1,13 +1,13 @@
 import React from 'react';
 import {Pressable, StyleSheet, Text, View} from 'react-native';
-import type {Shipment} from '../types/shipment';
+import type {Shipment, ShipmentStatus} from '../types/shipment';
 
 type Props = {
   shipment: Shipment;
   onPress: () => void;
 };
 
-const statusColors: Record<string, string> = {
+const statusColors: Record<ShipmentStatus, string> = {
   'In Transit': '#2563EB',
   'Out for Delivery': '#7C3AED',
   Delivered: '#15803D',
@@ -16,7 +16,10 @@ const statusColors: Record<string, string> = {
 
 export function ShipmentCard({shipment, onPress}: Props) {
   return (
-    <Pressable accessibilityRole="button" onPress={onPress} style={({pressed}) => [styles.card, pressed && styles.pressed]}>
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={`View shipment ${shipment.trackingNumber}, ${shipment.status}`}
+      onPress={onPress} style={({pressed}) => [styles.card, pressed && styles.pressed]}>
       <View style={styles.topRow}>
         <Text style={styles.tracking}>{shipment.trackingNumber}</Text>
         <View style={[styles.badge, {backgroundColor: statusColors[shipment.status] + '18'}]}>
