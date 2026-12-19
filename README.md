@@ -46,10 +46,37 @@ npm test
 
 GitHub Actions runs the same type-check and unit-test commands for pushes to the main/feature branches and pull requests targeting main.
 
-## Run on Android or iOS
-This repository currently contains the application source and package manifest, not a complete native React Native shell. The Android and iOS native projects must be generated with the official React Native Community CLI for the matching React Native version. Then copy `App.tsx` and `src/` into that shell, align the dependencies, and run the platform command.
+## Run the app
 
-The native `android/` and `ios/` folders are intentionally not committed in this source-first starter. A native build has not yet been verified.
+The project uses Expo SDK 55 with React Native 0.83, so you can run the same React Native source on Android and iOS without maintaining generated native project files in the repository.
+
+1. Install Node.js 20.19 or newer.
+2. Clone the repository and install dependencies:
+
+   ```bash
+   npm install
+   ```
+
+3. Start the development server:
+
+   ```bash
+   npm start
+   ```
+
+4. To preview on a physical device, install the matching Expo Go app and scan the QR code shown in the terminal.
+
+You can also launch a native build directly:
+
+```bash
+npm run android
+npm run ios
+```
+
+The Android command requires Android Studio, the Android SDK, and an emulator or connected device. The iOS command requires macOS, Xcode, and an iOS simulator or connected device.
+
+Expo can generate the local `android/` and `ios/` projects when you run a native command. Those generated folders are not committed; the app configuration lives in `app.json`. This keeps the repository focused on the app source while still providing native run commands.
+
+A successful TypeScript/test workflow does not by itself prove that Android or iOS has been built. Native builds still need to be run and verified on the relevant development machines.
 
 ## Data and privacy
 Every recipient, tracking reference, route, timestamp, and event is fictional. The app uses local in-memory data only. It does not call a real logistics API, collect personal information, process payments, or contain employer/client source code.
