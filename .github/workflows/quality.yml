@@ -18,6 +18,8 @@ jobs:
           node-version: 22
       - name: Install dependencies
         run: npm install
+      - name: Check Expo project configuration
+        run: npx expo-doctor
       - name: Type-check
         run: npm run typecheck
       - name: Run unit tests
