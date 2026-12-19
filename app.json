@@ -1,0 +1,16 @@
+{
+  "expo": {
+    "name": "Logistics Operations",
+    "slug": "logistics-operations-demo",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.tanmayband.logisticsoperations"
+    },
+    "android": {
+      "package": "com.tanmayband.logisticsoperations"
+    }
+  }
+}
