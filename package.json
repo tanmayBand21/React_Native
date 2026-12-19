@@ -3,19 +3,22 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "android": "react-native run-android",
-    "ios": "react-native run-ios",
+    "android": "expo run:android",
+    "ios": "expo run:ios",
     "typecheck": "tsc --noEmit",
-    "test": "node --import tsx --test tests/*.test.js"
+    "test": "node --import tsx --test tests/*.test.js",
+    "start": "expo start"
   },
   "dependencies": {
     "react": "19.2.0",
-    "react-native": "0.83.1"
+    "react-native": "0.83.1",
+    "expo": "55.0.0"
   },
   "devDependencies": {
     "@react-native/typescript-config": "0.83.1",
     "@types/react": "^19.2.0",
     "tsx": "^4.20.6",
     "typescript": "^5.9.0"
-  }
+  },
+  "main": "expo/AppEntry"
 }
